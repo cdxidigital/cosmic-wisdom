@@ -56,4 +56,11 @@ describe("Home profile-missing journey", () => {
     expect(source).toContain('aria-label={menuOpen ? "Close menu" : "Open menu"}');
     expect((source.match(/>COSMIC WISDOM</g) ?? []).length).toBeGreaterThanOrEqual(2);
   });
+
+  it("uses a positional suffix for repeated natal reading labels", () => {
+    const source = readFileSync(resolve(process.cwd(), "client/src/pages/Home.tsx"), "utf8");
+
+    expect(source).toContain('reading.sections.map((section, index)');
+    expect(source).toContain('key={`${String(section.label ?? "PLACEMENT")}-${index}`}');
+  });
 });
